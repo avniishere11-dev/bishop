@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trade With Bishop | Precision MT5 Trading Bots &amp; Algorithmic Tools</title>
+  <meta name="description" content="Automate your MetaTrader 5 workflow with rule-based Expert Advisors from Trade With Bishop. Join our official Telegram channel for bot releases, walkthroughs, and updates." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#0B0F19',
+            surface: '#111827',
+            card: '#161F33',
+            gold: '#F59E0B',
+            goldLight: '#FBBF24',
+            emerald: '#10B981',
+            telegram: '#229ED9',
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #0B0F19;
+      color: #F3F4F6;
+      font-family: 'Inter', sans-serif;
+    }
+    .grid-bg {
+      background-image: radial-gradient(rgba(245, 158, 11, 0.12) 1px, transparent 1px);
+      background-size: 28px 28px;
+    }
+    .glow-gold {
+      box-shadow: 0 0 35px rgba(245, 158, 11, 0.22);
+    }
+    .glow-tg {
+      box-shadow: 0 0 30px rgba(34, 158, 217, 0.35);
+    }
+    @keyframes pulseRing {
+      0% { transform: scale(0.95); opacity: 0.7; }
+      70% { transform: scale(1.06); opacity: 0; }
+      100% { transform: scale(0.95); opacity: 0; }
+    }
+    .tg-pulse::before {
+      content: '';
+      position: absolute;
+      inset: -4px;
+      border-radius: inherit;
+      border: 2px solid #229ED9;
+      animation: pulseRing 2.2s infinite;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-gold selection:text-obsidian">
+
+  <!-- Top Compliance & Community Banner -->
+  <div class="bg-surface border-b border-white/10 text-xs text-gray-300 py-2 px-4 text-center">
+    <span class="inline-flex items-center gap-2">
+      <span class="w-2 h-2 rounded-full bg-emerald animate-pulse"></span>
+      <span>Official <strong>Trade With Bishop</strong> MT5 Software Portal &bull; Trading involves risk. Software tools only, not financial advice.</span>
+    </span>
+  </div>
+
+  <!-- Sticky Header -->
+  <header class="sticky top-0 z-40 bg-obsidian/90 backdrop-blur-md border-b border-white/10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-18 py-3.5 flex items-center justify-between">
+      <!-- Brand Logo Lockup -->
+      <a href="#" class="flex items-center gap-3 group">
+        <!-- Tip: Replace this SVG with <img src="logo.png" alt="Trade With Bishop" class="w-10 h-10 rounded-lg object-cover" /> if using the downloaded logo file -->
+        <div class="w-10 h-10 rounded-lg bg-surface border border-gold/40 flex items-center justify-center shadow-inner">
+          <svg class="w-6 h-6" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M16 4C14.8954 4 14 4.89543 14 6C14 6.73858 14.4022 7.38348 15 7.7296V9.2C12.2 10.1 10.5 12.6 11.2 15.5L13 17.5H19L20.8 15.5C21.5 12.6 19.8 10.1 17 9.2V7.7296C17.5978 7.38348 18 6.73858 18 6C18 4.89543 17.1046 4 16 4Z" fill="#F59E0B"/>
+            <path d="M11 20H21L22.5 24H9.5L11 20Z" fill="#10B981"/>
+            <rect x="8" y="25.5" width="16" height="2.5" rx="1.25" fill="#F59E0B"/>
+          </svg>
+        </div>
+        <div>
+          <span class="block font-extrabold tracking-tight text-white text-base sm:text-lg leading-none">TRADE WITH <span class="text-gold">BISHOP</span></span>
+          <span class="block text-[11px] font-mono text-emerald tracking-widest uppercase mt-0.5">MT5 Algo Systems</span>
+        </div>
+      </a>
+
+      <!-- Nav Links -->
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-gray-300">
+        <a href="#features" class="hover:text-gold transition">Features</a>
+        <a href="#bots" class="hover:text-gold transition">MT5 Bots</a>
+        <a href="#how-it-works" class="hover:text-gold transition">How It Works</a>
+        <a href="#disclaimer" class="hover:text-gold transition">Risk &amp; Terms</a>
+      </nav>
+
+      <!-- Header Telegram CTA -->
+      <a href="https://t.me/+E8uvSQXV_nJhODA9" target="_blank" rel="noopener noreferrer"
+         class="inline-flex items-center gap-2 bg-telegram hover:bg-sky-500 text-white font-semibold text-sm px-4 py-2.5 rounded-lg transition shadow-lg">
+        <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+        <span>Join Telegram</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="relative overflow-hidden grid-bg pt-14 pb-20 sm:pt-20 sm:pb-28 border-b border-white/10">
+    <div class="absolute -top-24 left-1/2 -translate-x-1/2 w-[540px] h-[540px] bg-gold/10 rounded-full blur-3xl pointer-events-none"></div>
+
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 relative z-10">
+      <div class="grid lg:grid-cols-12 gap-12 items-center">
+        <!-- Left Copy -->
+        <div class="lg:col-span-7 text-center lg:text-left">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-gold/10 border border-gold/30 text-gold text-xs font-semibold uppercase tracking-wider mb-6">
+            <span>MetaTrader 5 Expert Advisors (EAs)</span>
+          </div>
+
+          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white tracking-tight leading-[1.12]">
+            Eliminate Emotional Trading With <span class="text-transparent bg-clip-text bg-gradient-to-r from-gold via-goldLight to-emerald">Rule-Based MT5 Bots</span>
+          </h1>
+
+          <p class="mt-6 text-base sm:text-lg text-gray-300 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+            <strong>Trade With Bishop</strong> builds custom MetaTrader 5 algorithmic execution software designed for structured entries, automated stop-loss protection, and disciplined risk management—without staring at charts all day.
+          </p>
+
+          <!-- Primary Highlighted Telegram CTA -->
+          <div class="mt-8 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+            <a href="https://t.me/+E8uvSQXV_nJhODA9" target="_blank" rel="noopener noreferrer"
+               class="relative tg-pulse w-full sm:w-auto inline-flex items-center justify-center gap-3 bg-telegram hover:bg-sky-500 text-white font-bold text-base sm:text-lg px-8 py-4 rounded-xl transition transform hover:-translate-y-0.5 glow-tg">
+              <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+              <span>Join Official Telegram Channel</span>
+            </a>
+
+            <a href="#bots"
+               class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-surface hover:bg-card text-gray-200 font-semibold text-base px-6 py-4 rounded-xl border border-white/15 transition">
+              <span>Explore MT5 Bots</span>
+              <span aria-hidden="true">&rarr;</span>
+            </a>
+          </div>
+
+          <p class="mt-4 text-xs text-gray-400">
+            Free community access &bull; Setup guides, EA release notes &amp; risk presets inside Telegram
+          </p>
+        </div>
+
+        <!-- Right Visual Terminal Card -->
+        <div class="lg:col-span-5">
+          <div class="bg-surface border border-white/15 rounded-2xl p-6 glow-gold relative">
+            <div class="flex items-center justify-between pb-4 mb-5 border-b border-white/10">
+              <div class="flex items-center gap-2">
+                <span class="w-3 h-3 rounded-full bg-red-500/80"></span>
+                <span class="w-3 h-3 rounded-full bg-gold/80"></span>
+                <span class="w-3 h-3 rounded-full bg-emerald/80"></span>
+                <span class="ml-2 font-mono text-xs text-gray-400">BISHOP_ALGO_V4.ex5</span>
+              </div>
+              <span class="px-2.5 py-0.5 rounded text-[11px] font-mono bg-emerald/15 text-emerald border border-emerald/30">AUTO-TRADING ON</span>
+            </div>
+
+            <div class="space-y-3.5 font-mono text-xs">
+              <div class="flex justify-between items-center bg-obsidian/70 p-3 rounded-lg border border-white/5">
+                <span class="text-gray-400">Platform</span>
+                <span class="text-white font-semibold">MetaTrader 5 (Desktop / VPS)</span>
+              </div>
+              <div class="flex justify-between items-center bg-obsidian/70 p-3 rounded-lg border border-white/5">
+                <span class="text-gray-400">Risk Control</span>
+                <span class="text-emerald font-semibold">Hard SL + Equity Guard</span>
+              </div>
+              <div class="flex justify-between items-center bg-obsidian/70 p-3 rounded-lg border border-white/5">
+                <span class="text-gray-400">Spread Filter</span>
+                <span class="text-gold font-semibold">Active News &amp; Spike Shield</span>
+              </div>
+              <div class="flex justify-between items-center bg-obsidian/70 p-3 rounded-lg border border-white/5">
+                <span class="text-gray-400">License Delivery</span>
+                <span class="text-white font-semibold">Instant via Telegram</span>
+              </div>
+            </div>
+
+            <div class="mt-6 pt-5 border-t border-white/10">
+              <a href="https://t.me/+E8uvSQXV_nJhODA9" target="_blank" rel="noopener noreferrer"
+                 class="w-full inline-flex items-center justify-center gap-2 bg-gold hover:bg-goldLight text-obsidian font-bold text-sm py-3.5 px-4 rounded-xl transition">
+                <span>Get Bot Access &amp; Setups on Telegram</span>
+              </a>
+              <p class="text-[11px] text-gray-500 text-center mt-2.5">
+                Software parameters are user-configurable. Past testing does not guarantee future outcomes.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Core Features -->
+  <section id="features" class="py-20 bg-obsidian">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="text-center max-w-2xl mx-auto mb-14">
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-white">Built for Disciplined Execution</h2>
+        <p class="mt-3 text-gray-400">Every Trade With Bishop Expert Advisor is engineered around strict risk parameters and transparent rule logic.</p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="bg-surface border border-white/10 rounded-2xl p-6 hover:border-gold/40 transition">
+          <div class="w-11 h-11 rounded-xl bg-gold/15 text-gold flex items-center justify-center font-mono font-bold text-lg mb-4">01</div>
+          <h3 class="text-lg font-bold text-white">24/5 Session Automation</h3>
+          <p class="mt-2 text-sm text-gray-400 leading-relaxed">Monitors price action across London and New York sessions automatically on your MT5 terminal or VPS without manual hesitation.</p>
+        </div>
+
+        <div class="bg-surface border border-white/10 rounded-2xl p-6 hover:border-emerald/40 transition">
+          <div class="w-11 h-11 rounded-xl bg-emerald/15 text-emerald flex items-center justify-center font-mono font-bold text-lg mb-4">02</div>
+          <h3 class="text-lg font-bold text-white">Built-In Drawdown Guard</h3>
+          <p class="mt-2 text-sm text-gray-400 leading-relaxed">Configure maximum daily loss limits, fixed percentage risk per trade, trailing stop-loss, and automatic session cutoffs.</p>
+        </div>
+
+        <div class="bg-surface border border-white/10 rounded-2xl p-6 hover:border-telegram/40 transition">
+          <div class="w-11 h-11 rounded-xl bg-telegram/15 text-telegram flex items-center justify-center font-mono font-bold text-lg mb-4">03</div>
+          <h3 class="text-lg font-bold text-white">Plug-and-Play .ex5 Files</h3>
+          <p class="mt-2 text-sm text-gray-400 leading-relaxed">No coding required. Attach the compiled MT5 Expert Advisor to your chart, load our preset <code class="text-gold">.set</code> file, and test on demo first.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MT5 Bots Lineup -->
+  <section id="bots" class="py-20 bg-surface/60 border-y border-white/10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="text-center max-w-2xl mx-auto mb-14">
+        <span class="text-xs font-mono uppercase tracking-widest text-gold">Software Suite</span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-2">Choose Your MT5 Automation Tool</h2>
+        <p class="mt-3 text-gray-400">All licenses include step-by-step installation guides and subscriber support in our Telegram community.</p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-7">
+        <!-- Bot 1 -->
+        <div class="bg-obsidian border border-white/10 rounded-2xl p-7 flex flex-col justify-between">
+          <div>
+            <span class="inline-block text-xs font-mono px-2.5 py-1 rounded bg-white/5 text-gray-300 mb-4">SCALPING &amp; MOMENTUM</span>
+            <h3 class="text-xl font-bold text-white">Bishop Opening Range EA</h3>
+            <p class="mt-2 text-sm text-gray-400">Designed for session breakout structures with dynamic ATR stop-loss and spread protection.</p>
+            <ul class="mt-5 space-y-2.5 text-sm text-gray-300">
+              <li>&#10003; Configurable London / NY session windows</li>
+              <li>&#10003; Auto lot-sizing by account balance %</li>
+              <li>&#10003; Max spread &amp; slippage filter</li>
+              <li>&#10003; Demo &amp; Live MT5 account compatible</li>
+            </ul>
+          </div>
+          <a href="https://t.me/+E8uvSQXV_nJhODA9" target="_blank" rel="noopener noreferrer"
+             class="mt-7 w-full inline-flex items-center justify-center gap-2 bg-surface hover:bg-telegram text-white font-semibold py-3 px-4 rounded-xl border border-white/15 transition">
+            <span>Request Details on Telegram</span>
+          </a>
+        </div>
+
+        <!-- Bot 2 (Featured) -->
+        <div class="bg-obsidian border-2 border-gold rounded-2xl p-7 flex flex-col justify-between relative glow-gold">
+          <div class="absolute -top-3.5 right-6 bg-gold text-obsidian text-xs font-extrabold uppercase px-3 py-1 rounded-full">Most Popular</div>
+          <div>
+            <span class="inline-block text-xs font-mono px-2.5 py-1 rounded bg-gold/15 text-gold mb-4">MULTI-PAIR TREND ENGINE</span>
+            <h3 class="text-xl font-bold text-white">Bishop Sovereign Pro v4</h3>
+            <p class="mt-2 text-sm text-gray-400">Our flagship multi-timeframe trend and structure EA with equity protection and break-even automation.</p>
+            <ul class="mt-5 space-y-2.5 text-sm text-gray-200">
+              <li>&#10003; Supports Gold (XAUUSD) &amp; Major FX pairs</li>
+              <li>&#10003; Hard Stop-Loss on every single order</li>
+              <li>&#10003; Daily equity drawdown circuit-breaker</li>
+              <li>&#10003; Free version updates via Telegram</li>
+            </ul>
+          </div>
+          <a href="https://t.me/+E8uvSQXV_nJhODA9" target="_blank" rel="noopener noreferrer"
+             class="mt-7 w-full inline-flex items-center justify-center gap-2 bg-telegram hover:bg-sky-500 text-white font-bold py-3.5 px-4 rounded-xl transition shadow-lg">
+            <span>Join Telegram to Unlock</span>
+          </a>
+        </div>
+
+        <!-- Bot 3 -->
+        <div class="bg-obsidian border border-white/10 rounded-2xl p-7 flex flex-col justify-between">
+          <div>
+            <span class="inline-block text-xs font-mono px-2.5 py-1 rounded bg-emerald/15 text-emerald mb-4">RISK &amp; TRADE MANAGER</span>
+            <h3 class="text-xl font-bold text-white">Bishop Guardian Utility</h3>
+            <p class="mt-2 text-sm text-gray-400">Semi-automated risk assistant for manual MT5 traders who want strict discipline and partial take-profits.</p>
+            <ul class="mt-5 space-y-2.5 text-sm text-gray-300">
+              <li>&#10003; One-click risk-based lot calculation</li>
+              <li>&#10003; Auto break-even &amp; multi-target partials</li>
+              <li>&#10003; Daily max-loss account lock</li>
+              <li>&#10003; Ideal for disciplined risk enforcement</li>
+            </ul>
+          </div>
+          <a href="https://t.me/+E8uvSQXV_nJhODA9" target="_blank" rel="noopener noreferrer"
+             class="mt-7 w-full inline-flex items-center justify-center gap-2 bg-surface hover:bg-telegram text-white font-semibold py-3 px-4 rounded-xl border border-white/15 transition">
+            <span>Request Details on Telegram</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How It Works + High-Impact Telegram Banner -->
+  <section id="how-it-works" class="py-20 bg-obsidian">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6">
+      <div class="text-center mb-12">
+        <h2 class="text-3xl font-extrabold text-white">Get Started in 3 Simple Steps</h2>
+      </div>
+
+      <div class="grid sm:grid-cols-3 gap-6 mb-16">
+        <a href="https://t.me/+E8uvSQXV_nJhODA9" target="_blank" rel="noopener noreferrer"
+           class="bg-surface/80 border border-white/10 hover:border-telegram/50 rounded-xl p-5 text-center transition block">
+          <div class="text-gold font-mono font-bold text-sm mb-1">STEP 1</div>
+          <h3 class="font-bold text-white">Join Our Telegram &rarr;</h3>
+          <p class="text-xs text-gray-400 mt-1.5">Enter the official Trade With Bishop channel to view bot documentation, changelogs, and license options.</p>
+        </a>
+        <div class="bg-surface/80 border border-white/10 rounded-xl p-5 text-center">
+          <div class="text-gold font-mono font-bold text-sm mb-1">STEP 2</div>
+          <h3 class="font-bold text-white">Install on MT5 &amp; Test Demo</h3>
+          <p class="text-xs text-gray-400 mt-1.5">Load the <code class="text-gray-200">.ex5</code> file onto MetaTrader 5 and test behavior on a risk-free demo account first.</p>
+        </div>
+        <div class="bg-surface/80 border border-white/10 rounded-xl p-5 text-center">
+          <div class="text-gold font-mono font-bold text-sm mb-1">STEP 3</div>
+          <h3 class="font-bold text-white">Customize Your Risk</h3>
+          <p class="text-xs text-gray-400 mt-1.5">Set your own lot size, max drawdown threshold, and trading hours according to your personal risk tolerance.</p>
+        </div>
+      </div>
+
+      <!-- Highlighted Telegram Conversion Box -->
+      <div class="rounded-3xl bg-gradient-to-r from-surface via-card to-surface border border-telegram/40 p-8 sm:p-12 text-center relative overflow-hidden">
+        <div class="max-w-2xl mx-auto relative z-10">
+          <span class="inline-block px-3 py-1 rounded-full bg-telegram/20 text-telegram text-xs font-bold uppercase tracking-wider mb-4">Official Community Hub</span>
+          <h2 class="text-2xl sm:text-4xl font-extrabold text-white">Ready to Automate Your MT5 Workflow?</h2>
+          <p class="mt-3 text-gray-300 text-sm sm:text-base">
+            Join hundreds of algorithmic traders inside the <strong>Trade With Bishop</strong> Telegram channel for instant EA updates, configuration walkthroughs, and direct support.
+          </p>
+          <div class="mt-7">
+            <a href="https://t.me/+E8uvSQXV_nJhODA9" target="_blank" rel="noopener noreferrer"
+               class="inline-flex items-center justify-center gap-3 bg-telegram hover:bg-sky-500 text-white font-extrabold text-base sm:text-lg px-9 py-4 rounded-xl transition transform hover:scale-[1.02] glow-tg">
+              <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+              <span>Join Trade With Bishop on Telegram</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Meta Ads Compliant Risk Disclaimer & Terms Section -->
+  <footer id="disclaimer" class="bg-[#070A11] border-t border-white/10 pt-14 pb-24 sm:pb-14 text-gray-400 text-xs leading-relaxed">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 space-y-6">
+
+      <!-- Prominent Risk Disclosure Box (Meta Ads Financial Compliance) -->
+      <div class="bg-surface/90 border border-amber-500/30 rounded-xl p-5 sm:p-6">
+        <h3 class="text-sm font-bold text-gold uppercase tracking-wider mb-2">Important Risk Disclosure &amp; Financial Disclaimer</h3>
+        <p class="text-gray-300">
+          <strong>High-Risk Investment Warning:</strong> Trading foreign exchange (Forex), commodities (such as Gold/XAUUSD), indices, and Contracts for Difference (CFDs) on margin carries a high level of risk and may not be suitable for all investors. High leverage can work both for and against you. Before deciding to trade or deploy automated trading software, you should carefully consider your investment objectives, level of experience, and risk appetite. There is a possibility that you could sustain a loss of some or all of your initial investment; therefore, you should not trade with capital you cannot afford to lose.
+        </p>
+        <p class="mt-2.5 text-gray-300">
+          <strong>Software Tool Notice &mdash; Not Financial Advice:</strong> <strong>Trade With Bishop</strong> develops and licenses technical software tools (Expert Advisors for MetaTrader 5) strictly for educational and trade-execution automation purposes. We are <strong>not</strong> a registered broker, investment advisor, asset manager, or financial institution. Nothing on this website or in our Telegram channel constitutes personalized investment advice, a solicitation to buy or sell any financial instrument, or a guarantee of profit. <strong>Past performance or backtested results are not indicative of future results.</strong>
+        </p>
+        <p class="mt-2.5 text-gray-400">
+          <strong>Third-Party &amp; Meta Platforms Disclaimer:</strong> This website and the Trade With Bishop Telegram channel are not affiliated with, endorsed by, sponsored by, or officially connected to Meta Platforms, Inc. (Facebook / Instagram) or MetaQuotes Ltd. (MetaTrader 5).
+        </p>
+      </div>
+
+      <!-- Terms & Conditions Summary + Full Modal Trigger -->
+      <div class="bg-surface/50 border border-white/10 rounded-xl p-5 sm:p-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-3">
+          <h3 class="text-sm font-bold text-white uppercase tracking-wider">Terms &amp; Conditions</h3>
+          <button onclick="openTermsModal()" class="text-gold hover:underline font-semibold text-left sm:text-right">
+            Read Full Terms, Refund Policy &amp; Privacy Notice &rarr;
+          </button>
+        </div>
+        <ul class="space-y-1.5 text-gray-400 list-disc pl-4">
+          <li><strong>Eligibility:</strong> By accessing this website or joining our Telegram channel, you confirm that you are at least 18 years of age (or the legal age of majority in your jurisdiction) and that using automated trading software is permitted under your local laws.</li>
+          <li><strong>Software License &amp; User Control:</strong> Purchased Expert Advisors are licensed for personal MT5 account use only. Redistribution, decompiling, or reselling is strictly prohibited. You retain 100% custody of your brokerage account and full responsibility for configuring lot sizes, risk limits, and VPS connectivity.</li>
+          <li><strong>Digital Delivery Policy:</strong> Because MT5 Expert Advisors (<code class="text-gray-300">.ex5</code>) are downloadable digital software products delivered electronically upon license activation, all sales are final once license keys or files are issued, except where required by applicable consumer law.</li>
+        </ul>
+      </div>
+
+      <!-- Bottom Copyright -->
+      <div class="pt-4 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-gray-500">
+        <div>&copy; <span id="year"></span> Trade With Bishop. All rights reserved.</div>
+        <div class="flex flex-wrap items-center gap-5">
+          <button onclick="openTermsModal()" class="hover:text-gray-300 transition">Terms &amp; Conditions</button>
+          <button onclick="openTermsModal()" class="hover:text-gray-300 transition">Risk Disclaimer</button>
+          <a href="https://t.me/+E8uvSQXV_nJhODA9" target="_blank" rel="noopener noreferrer" class="text-telegram hover:underline font-semibold">Official Telegram</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Mobile Sticky Bottom Telegram CTA -->
+  <div class="sm:hidden fixed bottom-0 inset-x-0 z-40 bg-obsidian/95 backdrop-blur-md border-t border-white/15 p-3">
+    <a href="https://t.me/+E8uvSQXV_nJhODA9" target="_blank" rel="noopener noreferrer"
+       class="w-full flex items-center justify-center gap-2 bg-telegram text-white font-bold text-sm py-3 rounded-xl shadow-lg">
+      <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+      <span>Join Official Telegram Channel</span>
+    </a>
+  </div>
+
+  <!-- Full Terms & Conditions Modal -->
+  <div id="termsModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-surface border border-white/15 rounded-2xl max-w-2xl w-full max-h-[85vh] flex flex-col shadow-2xl">
+      <div class="p-5 border-b border-white/10 flex items-center justify-between">
+        <h3 class="font-bold text-white text-base">Trade With Bishop &mdash; Legal Terms, Risk Disclosure &amp; Privacy</h3>
+        <button onclick="closeTermsModal()" class="text-gray-400 hover:text-white text-xl leading-none px-2">&times;</button>
+      </div>
+      <div class="p-6 overflow-y-auto space-y-4 text-xs text-gray-300 leading-relaxed">
+        <p><strong>1. Scope of Service:</strong> Trade With Bishop provides algorithmic trading software (Expert Advisors) compatible with the MetaTrader 5 platform. We do not accept client trading deposits, manage funds, execute trades on your behalf, or provide regulated financial advisory services.</p>
+        <p><strong>2. Assumption of Market Risk:</strong> Automated trading systems execute predefined technical logic and cannot eliminate market risk, slippage, broker requotes, internet/VPS outages, or extreme volatility events. You acknowledge full responsibility for all trading decisions and outcomes on your brokerage accounts.</p>
+        <p><strong>3. No Earnings or Performance Guarantees:</strong> Any screenshots, backtests, or forward-test metrics shared on this page or in Telegram reflect historical or simulated conditions and do not guarantee future profitability. Individual results vary based on broker spreads, execution speed, leverage, and user risk settings.</p>
+        <p><strong>4. Intellectual Property:</strong> All MT5 Expert Advisors, preset configurations, brand assets, and documentation remain the exclusive intellectual property of Trade With Bishop. Unauthorized sharing or reverse-engineering results in immediate license termination without refund.</p>
+        <p><strong>5. Privacy &amp; Ad Tracking Notice:</strong> Clicking through to Telegram redirects you to a third-party messaging platform governed by Telegram's Privacy Policy. We do not sell personal user data. Standard analytics or Meta Pixel events may be used solely to measure landing page performance in compliance with applicable data protection regulations.</p>
+      </div>
+      <div class="p-4 border-t border-white/10 flex justify-end">
+        <button onclick="closeTermsModal()" class="bg-gold hover:bg-goldLight text-obsidian font-bold text-xs px-5 py-2.5 rounded-lg transition">
+          I Understand &amp; Close
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    function openTermsModal() {
+      document.getElementById('termsModal').classList.remove('hidden');
+    }
+    function closeTermsModal() {
+      document.getElementById('termsModal').classList.add('hidden');
+    }
+    document.getElementById('termsModal').addEventListener('click', function(e) {
+      if (e.target === this) closeTermsModal();
+    });
+  </script>
+</body>
+</html>
